@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saidbid Store — сайты под ключ</title>
 <meta name="theme-color" content="#0b1020">
+
 <style>
 :root{--bg:#0b1020;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--text:#eef2ff;--muted:#9aa6c7;--accent:#ff3d5a;--accent2:#7c5cff;--green:#2ee6a6;--gold:#ffd166}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -151,6 +152,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 50px;colo
   .sale-banner{justify-content:center;text-align:center}
   .btn{width:100%}
 }
+  .domain-box{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px;border-radius:22px;
+background:linear-gradient(135deg,rgba(77,139,255,.18),rgba(124,92,255,.18));border:1px solid var(--line);position:relative}
+.domain-box h3{font-size:20px;margin-bottom:6px}
+.domain-box p{color:var(--muted);line-height:1.55;font-size:15px;max-width:560px}
+.domain-box .dprice{font-size:30px;font-weight:900;color:var(--gold);white-space:nowrap}
+.domain-box .dprice small{font-size:14px;color:var(--muted);font-weight:600}
+.domain-box .btn{min-width:220px}
 </style>
 </head>
 <body>
@@ -266,7 +274,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 50px;colo
         <div class="old">от 2 000 ₽</div><div class="new">от 1 500 ₽</div>
         <ul><li>Правки и новые блоки</li><li>Исправление ошибок</li><li>Ускорение сайта</li><li>Адаптация под телефон</li></ul>
         <a href="#contacts" class="btn btn-order green" data-order="Доработка сайта">Заказать <i>→</i></a></div>
+      </div>
+
+    <div class="domain-box">
+      <div>
+        <h3>🌐 Свой домен</h3>
+        <p>Хотите адрес вида <b>вашсайт.ru</b>? Домен оплачивается отдельно, я помогу выбрать, купить и подключить его к сайту.</p>
+      </div>
+      <div class="dprice">от 700 ₽ <small>/ домен</small></div>
+      <a href="#contacts" class="btn btn-order violet" data-order="Свой домен">Заказать домен <i>→</i></a>
     </div>
+
   </section>
 </div>
 
@@ -312,6 +330,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 50px;colo
         <input id="fName" placeholder="Ваше имя" required>
         <input id="fContact" placeholder="Telegram или телефон" required>
         <select id="fType">
+          <option>SaidbidStore.ru</option>
           <option>Лендинг</option><option>Сайт-визитка</option><option>Интернет-магазин</option>
           <option>Крипто-сайт</option><option>Сайт + соцсети</option><option>Доработка сайта</option>
         </select>
