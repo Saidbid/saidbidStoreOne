@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saidbid Store — сайты под ключ</title>
+<meta name="theme-color" content="#0b1020">
+<style>
+:root{--bg:#0b1020;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--text:#eef2ff;--muted:#9aa6c7;--accent:#ff3d5a;--accent2:#7c5cff;--green:#2ee6a6;--gold:#ffd166}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;padding-top:46px;
+background-image:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.3),transparent),radial-gradient(800px 500px at -10% 25%,rgba(255,61,90,.2),transparent)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#garland{position:fixed;top:0;left:0;width:100%;height:46px;z-index:60;pointer-events:none}
+#garland svg{width:100%;height:46px;display:block}
+.bulb{animation:blink 1.6s infinite ease-in-out}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+header{position:sticky;top:46px;z-index:40;background:rgba(11,16,32,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative}
+.brandlink{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brandlink b{color:var(--accent)}
+nav ul{display:flex;gap:4px;list-style:none}
+nav a{display:block;padding:9px 14px;border-radius:12px;color:var(--muted);font-weight:600;transition:.2s}
+nav a:hover,nav a.active{color:#fff;background:var(--card)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:22px;cursor:pointer}
+
+/* АВАТАРКА */
+.new-year-avatar{--s:150px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#263d32,#071b13);
+border:calc(var(--s)*.027) solid #ffd700;box-shadow:0 0 calc(var(--s)*.13) #d4a900;display:flex;flex-direction:column;align-items:center;justify-content:center;
+position:relative;overflow:hidden;color:#fff;font-family:Arial,sans-serif;flex-shrink:0}
+.new-year-avatar .sb{font-size:calc(var(--s)*.287);font-weight:900;color:#ffd700;text-shadow:0 0 calc(var(--s)*.08) gold;line-height:1}
+.new-year-avatar .brand{font-size:calc(var(--s)*.087);font-weight:bold;color:#fff}
+.new-year-avatar .hat{position:absolute;top:calc(var(--s)*.033);left:calc(var(--s)*.12);font-size:calc(var(--s)*.193);transform:rotate(-20deg)}
+.new-year-avatar .snowf{position:absolute;top:calc(var(--s)*.08);right:calc(var(--s)*.113);color:#fff;font-size:calc(var(--s)*.147)}
+.new-year-avatar .decor{color:gold;font-size:calc(var(--s)*.12);margin-top:calc(var(--s)*.033)}
+.ava-sm{--s:46px}
+.ava-sm .brand,.ava-sm .decor,.ava-sm .hat,.ava-sm .snowf{display:none}
+.ava-lg{--s:min(280px,72vw);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* КНОПКИ */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:16px;font-weight:800;font-size:16px;border:0;cursor:pointer;color:#fff;letter-spacing:.3px;transition:transform .25s,box-shadow .25s;
+background:linear-gradient(135deg,#ff3d5a,#ff7a3d,#ff3d5a);background-size:200% 200%;animation:grad 4s ease infinite,pulse 2.4s ease-in-out infinite;box-shadow:0 10px 30px -8px var(--accent)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3s infinite}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none;animation:none}
+.btn.ghost::after{animation:none;display:none}
+.btn.violet{background:linear-gradient(135deg,#7c5cff,#4d8bff,#7c5cff);background-size:200% 200%;box-shadow:0 10px 30px -8px var(--accent2)}
+.btn.green{background:linear-gradient(135deg,#1fbf75,#2ee6a6,#1fbf75);background-size:200% 200%;color:#04281b;box-shadow:0 10px 30px -8px var(--green)}
+.btn.tg{background:linear-gradient(135deg,#229ed9,#4cc3ff,#229ed9);background-size:200% 200%;box-shadow:0 10px 30px -8px #229ed9}
+@keyframes grad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes shine{0%{left:-80%}60%,100%{left:150%}}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px -8px var(--accent)}50%{box-shadow:0 10px 40px 0 rgba(255,61,90,.65)}}
+.btn-order{width:100%;padding:17px 20px;font-size:17px;border-radius:18px}
+.btn-order::before{content:"🎁";font-size:20px}
+.btn-order i{font-style:normal;transition:transform .25s}
+.btn-order:hover i{transform:translateX(5px)}
+
+.js .page{display:none}
+.js .page.show{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:60px 0 30px}
+.tag{display:inline-block;padding:8px 14px;border-radius:99px;background:rgba(255,61,90,.15);border:1px solid rgba(255,61,90,.4);color:#ff9fb0;font-weight:700;font-size:14px;margin-bottom:18px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.07;font-weight:900;letter-spacing:-1px}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:18px;line-height:1.6;margin:18px 0 26px;max-width:520px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.avatar-big{display:flex;justify-content:center}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:900}
+.stat span{color:var(--muted);font-size:14px}
+
+section.block{padding:44px 0}
+h2{font-size:clamp(26px,4.5vw,38px);font-weight:900;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3)}
+.ico{font-size:34px;margin-bottom:10px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);line-height:1.55;font-size:15px}
+
+.sale-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,61,90,.22),rgba(124,92,255,.22));border:1px solid var(--line);border-radius:20px;padding:18px 22px;margin-bottom:34px}
+.timer{display:flex;gap:8px}
+.timer div{background:rgba(0,0,0,.4);border-radius:12px;padding:8px 12px;text-align:center;min-width:58px}
+.timer b{display:block;font-size:20px}
+.timer small{color:var(--muted);font-size:11px}
+
+/* ЦЕНЫ + ГИРЛЯНДЫ НА КАРТОЧКАХ */
+.price-card{display:flex;flex-direction:column;margin-top:10px}
+.price-card.hot{border:1.5px solid var(--accent);background:linear-gradient(180deg,rgba(255,61,90,.14),var(--card))}
+.price-card::before,.price-card::after{content:"";position:absolute;top:-7px;left:18px;right:18px;height:12px;background-repeat:repeat-x;background-size:44px 12px;pointer-events:none}
+.price-card::before{background-image:radial-gradient(circle at 6px 6px,#ff3d5a 4px,transparent 5px),radial-gradient(circle at 28px 6px,#2ee6a6 4px,transparent 5px);animation:blink 1.4s infinite}
+.price-card::after{background-image:radial-gradient(circle at 17px 6px,#ffd166 4px,transparent 5px),radial-gradient(circle at 39px 6px,#4d8bff 4px,transparent 5px);animation:blink 1.4s .7s infinite}
+.badge{position:absolute;top:-14px;right:22px;z-index:2;background:linear-gradient(135deg,var(--accent),#ff7a3d);padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px;box-shadow:0 6px 16px -4px var(--accent)}
+.old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:2px;font-size:18px;margin-top:8px}
+.new{font-size:38px;font-weight:900;margin:2px 0 14px}
+.price-card ul{list-style:none;margin-bottom:20px;flex:1}
+.price-card li{padding:7px 0;color:#cdd5f0;font-size:15px;border-bottom:1px dashed var(--line)}
+.price-card li::before{content:"✓ ";color:var(--green);font-weight:800}
+
+.work{padding:0;overflow:hidden;display:block}
+.shot{height:150px;display:flex;align-items:center;justify-content:center;font-size:50px}
+.work .in{padding:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips span{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.09);color:#cdd5f0}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form{display:grid;gap:12px}
+input,textarea,select{width:100%;padding:15px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent2)}
+select option{color:#000}
+textarea{min-height:120px;resize:vertical}
+.links{display:grid;gap:12px;align-content:start}
+.link{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.link:hover{border-color:var(--accent2);transform:translateX(5px);box-shadow:0 10px 30px -10px var(--accent2)}
+.link i{font-style:normal;font-size:28px}
+.link b{display:block}.link span{color:var(--muted);font-size:14px;word-break:break-all}
+
+/* плавающие кнопки */
+.fab{position:fixed;right:16px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:10px}
+.fab a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 10px 26px -6px rgba(0,0,0,.6);animation:pulse2 2.2s infinite}
+.fab .w{background:#25d366}.fab .t{background:#229ed9}
+@keyframes pulse2{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 50px;color:var(--muted);text-align:center;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--green);color:#052;padding:14px 22px;border-radius:14px;font-weight:800;z-index:100;transition:.4s}
+.toast.on{transform:translate(-50%,0)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:34px;text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .row{justify-content:center}
+  .avatar-big{order:-1}
+  .grid,.contact{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .burger{display:block}
+  nav{position:absolute;top:64px;left:-18px;right:-18px;background:rgba(11,16,32,.98);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+  nav.open{max-height:340px}
+  nav ul{flex-direction:column;padding:10px 18px 16px}
+  nav a{padding:14px;font-size:17px}
+  .sale-banner{justify-content:center;text-align:center}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="garland"></div>
+<canvas id="snow"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brandlink">
+      <div class="new-year-avatar ava-sm"><div class="sb">SB</div></div>
+      <span>Saidbid <b>Store</b></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <nav id="menu">
+      <ul>
+        <li><a href="#home" data-link="home">Главная</a></li>
+        <li><a href="#prices" data-link="prices">Цены</a></li>
+        <li><a href="#works" data-link="works">Работы</a></li>
+        <li><a href="#contacts" data-link="contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ГЛАВНАЯ -->
+<div class="page show" id="home">
+  <div class="hero">
+    <div>
+      <span class="tag">🎄 Новогодняя распродажа до −35%</span>
+      <h1>Современные сайты <span>под ключ</span> для вашего бизнеса</h1>
+      <p class="lead">Делаю быстрые, красивые сайты, которые отлично выглядят на телефоне и приносят заявки. Дизайн, вёрстка, запуск — всё в одном месте.</p>
+      <div class="row">
+        <a href="#prices" class="btn">🎁 Смотреть цены</a>
+        <a href="https://t.me/Saidbid" target="_blank" rel="noopener" class="btn tg">✈️ Написать в Telegram</a>
+      </div>
+    </div>
+    <div class="avatar-big">
+      <div class="new-year-avatar ava-lg">
+        <div class="snowf">❄</div>
+        <div class="hat">🎅</div>
+        <div class="sb">SB</div>
+        <div class="brand">SaidbidStore</div>
+        <div class="decor">🎄 ✨ 🎁</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>30+</b><span>сайтов сделано</span></div>
+    <div class="stat"><b>100%</b><span>адаптив под телефон</span></div>
+    <div class="stat"><b>3 дня</b><span>быстрый запуск</span></div>
+    <div class="stat"><b>24/7</b><span>на связи</span></div>
+  </div>
+
+  <section class="block">
+    <h2>Почему Saidbid Store</h2>
+    <p class="sub">Никакой воды — только результат.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⚡</div><h3>Быстро</h3><p>Лёгкий код — сайт открывается мгновенно даже на слабом интернете.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>Для телефонов</h3><p>Проектирую сначала под смартфон — большинство клиентов заходят именно с него.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>Современный дизайн</h3><p>Анимации, градиенты, аккуратная типографика. Выглядит дорого, стоит доступно.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>SEO-основа</h3><p>Правильная структура и мета-теги, чтобы сайт находили в поиске.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Заявки в мессенджер</h3><p>Заявки приходят сразу вам: Telegram, WhatsApp, почта.</p></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Поддержка</h3><p>Помогу с хостингом, доменом и правками после запуска.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ЦЕНЫ -->
+<div class="page" id="prices">
+  <section class="block">
+    <h2>Цены 🎅</h2>
+    <p class="sub">Новогодние скидки — успей заказать по сниженной цене.</p>
+    <div class="sale-banner">
+      <div><b style="font-size:18px">🎄 Акция заканчивается через:</b><br><span style="color:var(--muted);font-size:14px">до 8 января, потом цены вернутся</span></div>
+      <div class="timer">
+        <div><b id="tD">0</b><small>дней</small></div>
+        <div><b id="tH">00</b><small>часов</small></div>
+        <div><b id="tM">00</b><small>минут</small></div>
+        <div><b id="tS">00</b><small>секунд</small></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card price-card"><div class="badge">−30%</div><div class="ico">🚀</div><h3>Лендинг</h3>
+        <div class="old">7 000 ₽</div><div class="new">4 900 ₽</div>
+        <ul><li>Одна страница</li><li>Адаптив под телефон</li><li>Форма заявок</li><li>Запуск за 2–3 дня</li></ul>
+        <a href="#contacts" class="btn btn-order" data-order="Лендинг">Заказать <i>→</i></a></div>
+
+      <div class="card price-card hot"><div class="badge">🔥 Хит · −32%</div><div class="ico">💼</div><h3>Сайт-визитка</h3>
+        <div class="old">12 000 ₽</div><div class="new">8 200 ₽</div>
+        <ul><li>До 5 страниц</li><li>Анимации и красивый дизайн</li><li>Подключение домена</li><li>Базовое SEO</li><li>Интеграция с Telegram</li></ul>
+        <a href="#contacts" class="btn btn-order" data-order="Сайт-визитка">Заказать <i>→</i></a></div>
+
+      <div class="card price-card"><div class="badge">−35%</div><div class="ico">🛒</div><h3>Интернет-магазин</h3>
+        <div class="old">35 000 ₽</div><div class="new">22 900 ₽</div>
+        <ul><li>Каталог и корзина</li><li>Оформление заказа</li><li>Админка для товаров</li><li>Заявки в мессенджер</li></ul>
+        <a href="#contacts" class="btn btn-order violet" data-order="Интернет-магазин">Заказать <i>→</i></a></div>
+
+      <div class="card price-card"><div class="badge">−30%</div><div class="ico">₿</div><h3>Крипто-сайт / обменник</h3>
+        <div class="old">20 000 ₽</div><div class="new">13 900 ₽</div>
+        <ul><li>Курсы валют онлайн</li><li>Калькулятор обмена</li><li>Тёмный современный дизайн</li><li>Форма заявки</li></ul>
+        <a href="#contacts" class="btn btn-order violet" data-order="Крипто-сайт">Заказать <i>→</i></a></div>
+
+      <div class="card price-card"><div class="badge">−30%</div><div class="ico">📲</div><h3>Сайт + соцсети</h3>
+        <div class="old">15 000 ₽</div><div class="new">10 500 ₽</div>
+        <ul><li>Сайт-визитка</li><li>Оформление соцсетей</li><li>Единый стиль бренда</li><li>Контент-план на старт</li></ul>
+        <a href="#contacts" class="btn btn-order" data-order="Сайт + соцсети">Заказать <i>→</i></a></div>
+
+      <div class="card price-card"><div class="badge">−25%</div><div class="ico">✏️</div><h3>Доработка сайта</h3>
+        <div class="old">от 2 000 ₽</div><div class="new">от 1 500 ₽</div>
+        <ul><li>Правки и новые блоки</li><li>Исправление ошибок</li><li>Ускорение сайта</li><li>Адаптация под телефон</li></ul>
+        <a href="#contacts" class="btn btn-order green" data-order="Доработка сайта">Заказать <i>→</i></a></div>
+    </div>
+  </section>
+</div>
+
+<!-- РАБОТЫ -->
+<div class="page" id="works">
+  <section class="block">
+    <h2>Мои работы</h2>
+    <p class="sub">Несколько проектов, которые я сделал.</p>
+    <div class="grid">
+      <a class="card work" href="https://saidbid.github.io/gornoemyaso" target="_blank" rel="noopener">
+        <div class="shot" style="background:linear-gradient(135deg,#8b1d2c,#ff7a3d)">🥩</div>
+        <div class="in"><h3>Горное мясо</h3><p>Сайт для компании: каталог, контакты, современный дизайн.</p>
+        <div class="chips"><span>Адаптив</span><span>Каталог</span><span>Анимации</span></div></div>
+      </a>
+      <div class="card work">
+        <div class="shot" style="background:linear-gradient(135deg,#1b2b6b,#7c5cff)">₿</div>
+        <div class="in"><h3>Крипто-обменник</h3><p>Курсы валют, калькулятор и заявки на обмен.</p>
+        <div class="chips"><span>Курсы валют</span><span>Тёмная тема</span></div></div>
+      </div>
+      <div class="card work">
+        <div class="shot" style="background:linear-gradient(135deg,#0a6b55,#2ee6a6)">👤</div>
+        <div class="in"><h3>Личный сайт</h3><p>Портфолио с услугами и ценами на GitHub Pages.</p>
+        <div class="chips"><span>Портфолио</span><span>GitHub Pages</span></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- КОНТАКТЫ -->
+<div class="page" id="contacts">
+  <section class="block">
+    <h2>Связаться и заказать</h2>
+    <p class="sub">Напишите — отвечу быстро и рассчитаю точную стоимость.</p>
+    <div class="contact">
+      <form id="orderForm">
+        <input id="fName" placeholder="Ваше имя" required>
+        <input id="fContact" placeholder="Telegram или телефон" required>
+        <select id="fType">
+          <option>Лендинг</option><option>Сайт-визитка</option><option>Интернет-магазин</option>
+          <option>Крипто-сайт</option><option>Сайт + соцсети</option><option>Доработка сайта</option>
+        </select>
+        <textarea id="fMsg" placeholder="Расскажите о проекте"></textarea>
+        <button class="btn btn-order green" type="submit">Отправить заявку в WhatsApp <i>→</i></button>
+      </form>
+      <div class="links">
+        <a class="link" href="https://t.me/Saidbid" target="_blank" rel="noopener"><i>✈️</i><div><b>Telegram</b><span>@Saidbid</span></div></a>
+        <a class="link" href="https://wa.me/79897836688" target="_blank" rel="noopener"><i>💬</i><div><b>WhatsApp</b><span>+7 989 783-66-88</span></div></a>
+        <a class="link" href="mailto:bidzievsaidmah777@gmail.com"><i>📧</i><div><b>Почта</b><span>bidzievsaidmah777@gmail.com</span></div></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<div class="fab">
+  <a class="w" href="https://wa.me/79897836688" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <a class="t" href="https://t.me/Saidbid" target="_blank" rel="noopener" aria-label="Telegram">✈️</a>
+</div>
+
+<footer><div class="wrap">© <span id="year">2026</span> Saidbid Store · <span style="color:#ff0000;">С Новым годом!</span>🎄</div></footer>
+<div class="toast" id="toast">Открываю WhatsApp ✅</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+
+/* страницы */
+try {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-link]'));
+  var route = function(){
+    var id = (location.hash || '#home').replace('#','');
+    var target = pages.filter(function(p){ return p.id === id; })[0] || pages[0];
+    document.documentElement.classList.add('js');
+    pages.forEach(function(p){ p.classList.toggle('show', p === target); });
+    navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-link') === target.id); });
+    $('menu').classList.remove('open');
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', route);
+  route();
+  $('burger').addEventListener('click', function(){ $('menu').classList.toggle('open'); });
+} catch (e) { console.error('pages', e); }
+
+/* таймер до 8 января */
+try {
+  var tick = function(){
+    var now = new Date();
+    var end = new Date(now.getFullYear(), 0, 8, 23, 59, 59);
+    if (end < now) end = new Date(now.getFullYear() + 1, 0, 8, 23, 59, 59);
+    var diff = end - now;
+    var p = function(n){ return n < 10 ? '0' + n : '' + n; };
+    $('tD').textContent = Math.floor(diff / 864e5);
+    $('tH').textContent = p(Math.floor(diff / 36e5) % 24);
+    $('tM').textContent = p(Math.floor(diff / 6e4) % 60);
+    $('tS').textContent = p(Math.floor(diff / 1e3) % 60);
+  };
+  tick(); setInterval(tick, 1000);
+} catch (e) { console.error('timer', e); }
+
+/* кнопки «Заказать» */
+try {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-order]'), function(b){
+    b.addEventListener('click', function(){ $('fType').value = b.getAttribute('data-order'); });
+  });
+} catch (e) { console.error('order', e); }
+
+/* форма -> WhatsApp */
+try {
+  $('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = 'Заявка с Saidbid Store\n' +
+      'Имя: ' + $('fName').value + '\n' +
+      'Контакт: ' + $('fContact').value + '\n' +
+      'Услуга: ' + $('fType').value + '\n' +
+      'О проекте: ' + $('fMsg').value;
+    var t = $('toast'); t.classList.add('on');
+    setTimeout(function(){ t.classList.remove('on'); }, 3000);
+    window.open('https://wa.me/79897836688?text=' + encodeURIComponent(text), '_blank');
+    e.target.reset();
+  });
+} catch (e) { console.error('form', e); }
+
+/* гирлянда сверху */
+try {
+  var drawGarland = function(){
+    var w = window.innerWidth, step = w < 600 ? 34 : 46, count = Math.ceil(w / step) + 1;
+    var colors = ['#ff3d5a','#ffd166','#2ee6a6','#4d8bff','#c77dff'];
+    var path = 'M0 6';
+    for (var i = 0; i < count; i++) { path += ' Q' + (i*step + step/2) + ' 30 ' + ((i+1)*step) + ' 6'; }
+    var s = '<svg viewBox="0 0 ' + w + ' 46" preserveAspectRatio="none">' +
+            '<path d="' + path + '" stroke="#2c3a2e" stroke-width="2.5" fill="none"/>';
+    for (var j = 0; j < count; j++) {
+      var x = j*step + step/2, c = colors[j % colors.length];
+      s += '<g class="bulb" style="animation-delay:' + ((j%5)*0.3) + 's">' +
+           '<rect x="' + (x-3) + '" y="13" width="6" height="7" rx="1.5" fill="#444"/>' +
+           '<ellipse cx="' + x + '" cy="25" rx="5.5" ry="8" fill="' + c + '" style="filter:drop-shadow(0 0 5px ' + c + ')"/></g>';
+    }
+    $('garland').innerHTML = s + '</svg>';
+  };
+  drawGarland(); window.addEventListener('resize', drawGarland);
+} catch (e) { console.error('garland', e); }
+
+/* снег */
+try {
+  var cv = $('snow'), ctx = cv.getContext('2d'), W, H, flakes = [], t = 0;
+  var resize = function(){
+    W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+    var n = Math.min(140, Math.floor(W / 9)); flakes = [];
+    for (var i = 0; i < n; i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*3+1, s:Math.random()+0.4, d:Math.random()*6.28});
+  };
+  resize(); window.addEventListener('resize', resize);
+  var loop = function(){
+    ctx.clearRect(0, 0, W, H); t += 0.01;
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.s; f.x += Math.sin(t + f.d) * 0.5;
+      if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  };
+  loop();
+} catch (e) { console.error('snow', e); }
+
+try { $('year').textContent = new Date().getFullYear(); } catch (e) {}
+</script>
+</body>
+</html>
